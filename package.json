@@ -1,0 +1,30 @@
+{
+  "name": "example-with-unocss",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently 'yarn w:dev' 'yarn s:dev' --names 'wrangler,vinxi' --prefix-colors 'yellow,blue'",
+    "build": "vinxi build",
+    "start": "vinxi start",
+    "s:dev": "vinxi dev",
+    "w:deploy": "wrangler deploy",
+    "w:dev": "wrangler dev",
+    "w:types": "wrangler types worker/worker-configuration.d.ts"
+  },
+  "dependencies": {
+    "@solidjs/router": "^0.15.4",
+    "@solidjs/start": "^1.2.1",
+    "@unocss/preset-wind4": "^66.6.0",
+    "@unocss/reset": "^66.6.0",
+    "solid-js": "^1.9.11",
+    "unocss": "^66.6.0",
+    "vinxi": "^0.5.11"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "wrangler": "^4.65.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "yarn@4.12.0+sha512.f45ab632439a67f8bc759bf32ead036a1f413287b9042726b7cc4818b7b49e14e9423ba49b18f9e06ea4941c1ad062385b1d8760a8d5091a1a31e5f6219afca8"
+}
