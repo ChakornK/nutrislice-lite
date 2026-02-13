@@ -1,8 +1,8 @@
 export default {
   async fetch(request: Request, env: Env) {
-    async function corsHeaders(env: Env) {
+    async function corsHeaders() {
       return {
-        "Access-Control-Allow-Origin": (await env.STORE.get("ALLOWED_ORIGINS")) || "*",
+        "Access-Control-Allow-Origin": (env.STORE && (await env.STORE.get("ALLOWED_ORIGINS"))) || "*",
         "Access-Control-Allow-Methods": "GET,HEAD,POST,OPTIONS",
         "Access-Control-Max-Age": "86400",
       };
@@ -19,7 +19,7 @@ export default {
 
       const response = await fetch(req);
       const res = new Response(response.body, response);
-      res.headers.set("Access-Control-Allow-Origin", (await corsHeaders(env))["Access-Control-Allow-Origin"]);
+      res.headers.set("Access-Control-Allow-Origin", (await corsHeaders())["Access-Control-Allow-Origin"]);
       return res;
     }
 
