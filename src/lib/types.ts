@@ -1,0 +1,243 @@
+export type Schools = Array<{
+  mon_enabled: boolean;
+  mon_start: string;
+  mon_end: string;
+  tue_enabled: boolean;
+  tue_start: string;
+  tue_end: string;
+  wed_enabled: boolean;
+  wed_start: string;
+  wed_end: string;
+  thu_enabled: boolean;
+  thu_start: string;
+  thu_end: string;
+  fri_enabled: boolean;
+  fri_start: string;
+  fri_end: string;
+  sat_enabled: boolean;
+  sat_start: string;
+  sat_end: string;
+  sun_enabled: boolean;
+  sun_start: string;
+  sun_end: string;
+  id: number;
+  name: string;
+  slug: string;
+  display_category_ids: Array<any>;
+  active_menu_types: Array<{
+    id: number;
+    name: string;
+    slug: string;
+    urls: {
+      digest_menu_by_date_api_url_template: string;
+      digest_menu_by_week_api_url_template: string;
+      full_menu_by_date_api_url_template: string;
+    };
+    format_is_locked: boolean;
+    menu_format: string;
+  }>;
+  menu_files: {};
+  ordering_enabled: boolean;
+  wayfinding_note: string;
+  pickup_periods: Array<any>;
+  external_id: any;
+  digest: string;
+  logo: string;
+  hero_image: string;
+  show_hero_image: boolean;
+  address: string;
+  timezone: string;
+  geolocation: {
+    latitude: number;
+    longitude: number;
+  };
+  phone_number: string;
+  operating_days_by_menu_type: Array<any>;
+  operating_start_date: any;
+  operating_end_date: string;
+  operating_status: string;
+  currency: {
+    code: string;
+    visible_to_customer: boolean;
+  };
+}>;
+
+export type MenuTypes = Array<{
+  id: number;
+  name: string;
+  slug: string;
+  urls: Record<string, string>;
+  desktop_format: string;
+  menu_display_type: number;
+  menu_item_emphasis: number;
+  show_image: boolean;
+  image_size_mode: number;
+  show_prices: boolean;
+  show_carbs: boolean;
+  show_calories: boolean;
+  show_name: boolean;
+  show_icons: boolean;
+  show_description: boolean;
+  menus: Array<{
+    id: number;
+    name: string;
+    archived: boolean;
+    display_name: string;
+    display_order: number;
+    ordering_enabled: boolean;
+    use_section_title: boolean;
+    section_title_can_expand_collapse: boolean;
+  }>;
+  image_url: string;
+  external_id: any;
+  digest: string;
+  ordering_show_prices: boolean;
+}>;
+
+export type Dishes = {
+  start_date: string;
+  menu_type_id: number;
+  days: Array<{
+    date: string;
+    has_unpublished_menus: boolean;
+    menu_info: Record<
+      string,
+      {
+        position: number;
+        section_options: {
+          display_name: string;
+          use_section_title: boolean;
+          section_title_can_expand_collapse: boolean;
+        };
+      }
+    >;
+    menu_items: Array<{
+      id: number;
+      date: any;
+      position: number;
+      is_section_title: boolean;
+      bold: boolean;
+      featured: boolean;
+      text: string;
+      no_line_break: boolean;
+      blank_line: boolean;
+      food?: {
+        id: number;
+        name: string;
+        description: string;
+        subtext: string;
+        image_url: any;
+        image_alt_text: any;
+        hoverpic_url: any;
+        price: any;
+        ingredients: string;
+        food_category: string;
+        food_highlight_message: any;
+        file_url: string;
+        download_label: string;
+        rounded_nutrition_info: {
+          calories: any;
+          g_fat: any;
+          g_saturated_fat: any;
+          g_trans_fat: any;
+          mg_cholesterol: any;
+          g_carbs: any;
+          g_added_sugar: any;
+          g_sugar: any;
+          mg_potassium: any;
+          mg_sodium: any;
+          g_fiber: any;
+          g_protein: any;
+          mg_iron: any;
+          mg_calcium: any;
+          mg_vitamin_c: any;
+          iu_vitamin_a: any;
+          re_vitamin_a: any;
+          mcg_vitamin_a: any;
+          mg_vitamin_d: any;
+          mcg_vitamin_d: any;
+        };
+        serving_size_info: {
+          serving_size_amount?: string;
+          serving_size_unit?: string;
+        };
+        has_nutrition_info: boolean;
+        icons: {
+          food_icons: Array<{
+            id: number;
+            synced_name: string;
+            enabled: boolean;
+            spotlight_enabled: boolean;
+            sprite: any;
+            custom_icon_url: string;
+            custom_icon: number;
+            custom_spotlight_icon_url: any;
+            custom_spotlight_icon: any;
+            type: number;
+            behavior: number;
+            is_filter: boolean;
+            is_highlight: boolean;
+            is_digital_signage_only: boolean;
+            slug: string;
+            icon_slug: any;
+            spotlight_icon_slug: any;
+            name: string;
+            _synced_name: string;
+            help_text: string;
+            sort_order: number;
+            _enabled: boolean;
+            food_icon_group: number;
+          }>;
+          myplate_icons: Array<any>;
+        };
+        icons_approved: boolean;
+        nested_foods: Array<any>;
+        aggregated_data: {
+          price_adjustment: number;
+          icons_approved: boolean;
+          food_icons: Array<any>;
+          calories: number;
+        };
+        ordering_enabled: boolean;
+        food_sizes: Array<any>;
+        ds_calories_override: string;
+        synced_id: string;
+        sync_placeholder: any;
+        has_options_or_sides: boolean;
+        digest: string;
+        pos_item_id: string;
+        smart_recipe_id: any;
+        has_subfoods: boolean;
+        meal_plan_price: any;
+        use_custom_sizes: boolean;
+        tags: Array<any>;
+      };
+      is_holiday: boolean;
+      food_list: any;
+      station_id?: number;
+      is_station_header: boolean;
+      station_is_collapsible: boolean;
+      station_image_display_mode?: string;
+      station_logo: any;
+      station_logo_alt: any;
+      station_mobile_image: any;
+      station_mobile_image_alt: any;
+      image: string;
+      image_description: any;
+      image_alt?: string;
+      image_thumbnail: string;
+      category: string;
+      price: any;
+      serving_size: any;
+      serving_size_amount: any;
+      serving_size_unit: any;
+      smart_recipe_id: any;
+      station_food_tags: Array<any>;
+      menu_id: number;
+      food_variation_id?: number;
+    }>;
+  }>;
+  id: number;
+  last_updated: string;
+  bold_all_entrees_enabled: boolean;
+};
