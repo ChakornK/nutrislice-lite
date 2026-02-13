@@ -16,6 +16,8 @@ export default {
 
       const req = new Request(targetUrl, request);
       req.headers.set("Origin", `https://${org}.nutrislice.com`);
+      req.headers.set("Referer", `https://${org}.nutrislice.com`);
+      req.headers.set("Accept", "application/json");
 
       const response = await fetch(req);
       const res = new Response(response.body, response);
