@@ -3599,6 +3599,7 @@ __metadata:
     "@unocss/preset-wind4": "npm:^66.6.0"
     "@unocss/reset": "npm:^66.6.0"
     concurrently: "npm:^9.2.1"
+    solid-icons: "npm:^1.2.0"
     solid-js: "npm:^1.9.11"
     unocss: "npm:^66.6.0"
     vinxi: "npm:^0.5.11"
@@ -6033,6 +6034,15 @@ __metadata:
     ip-address: "npm:^10.0.1"
     smart-buffer: "npm:^4.2.0"
   checksum: 10c0/2805a43a1c4bcf9ebf6e018268d87b32b32b06fbbc1f9282573583acc155860dc361500f89c73bfbb157caa1b4ac78059eac0ef15d1811eb0ca75e0bdadbc9d2
+  languageName: node
+  linkType: hard
+
+"solid-icons@npm:^1.2.0":
+  version: 1.2.0
+  resolution: "solid-icons@npm:1.2.0"
+  peerDependencies:
+    solid-js: "*"
+  checksum: 10c0/759647b6e67d4d1431c73dc72c12debd42e9efe992243725f2e100fa390ed4a22c904a17cf1eb0afab91f2c499242f864c3cb89e919a85065c66848bb5c069d3
   languageName: node
   linkType: hard
 
