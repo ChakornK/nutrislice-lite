@@ -1,5 +1,5 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "main": "worker/index.ts",
-  "compatibility_date": "2026-02-12",
+  "compatibility_date": "2026-02-12","name": "nutrislice-lite",
 }
