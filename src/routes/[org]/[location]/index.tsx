@@ -1,6 +1,5 @@
-import { createResource, createSignal, For, Show } from "solid-js";
-import { MdRoundLocation_on } from "solid-icons/md";
-import { A, useParams } from "@solidjs/router";
+import { createResource, createSignal, For, Show, Suspense } from "solid-js";
+import { useParams } from "@solidjs/router";
 import { Dishes, Schools } from "~/lib/types";
 
 export default function LocationHome() {
@@ -24,31 +23,39 @@ export default function LocationHome() {
 
   return (
     <main class="min-h-dvh flex flex-col items-center justify-center gap-2 p-8 text-center text-gray-700">
-      <Show when={dishesData.loading}>
-        <p>Loading...</p>
-      </Show>
-      <Show when={dishesData()}>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <For each={Object.entries(dishesData()!.days[0].menu_info).sort(([, a], [, b]) => a.position - b.position)}>
-            {([categoryId, category]) => (
-              <div class="flex flex-col gap-2">
-                <h2 class="text-lg font-medium">{category.section_options.display_name}</h2>
+      <Suspense fallback={<p>Loading...</p>}>
+        <Show when={schoolsData() && dishesData()}>
+          <div class="flex gap-2">
+            <For each={schoolsData()!.find((l) => l.slug === location)!.active_menu_types}>
+              {(menuType, i) => (
+                <button class="rounded-full border border-gray-400 px-4 py-1" onClick={() => setTabIndex(i())}>
+                  {menuType.name}
+                </button>
+              )}
+            </For>
+          </div>
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <For each={Object.entries(dishesData()!.days[0].menu_info).sort(([, a], [, b]) => a.position - b.position)}>
+              {([categoryId, category]) => (
                 <div class="flex flex-col gap-2">
-                  <For each={dishesData()!.days[0].menu_items.filter((i) => i.menu_id === +categoryId)}>
-                    {({ food }) =>
-                      food && (
-                        <div class="flex overflow-clip rounded-lg border border-gray-200 p-4 text-left">
-                          <h3 class="text-sm font-medium">{food.name}</h3>
-                        </div>
-                      )
-                    }
-                  </For>
+                  <h2 class="text-lg font-medium">{category.section_options.display_name}</h2>
+                  <div class="flex flex-col gap-2">
+                    <For each={dishesData()!.days[0].menu_items.filter((i) => i.menu_id === +categoryId)}>
+                      {({ food }) =>
+                        food && (
+                          <div class="flex overflow-clip rounded-lg border border-gray-200 p-4 text-left">
+                            <h3 class="text-sm font-medium">{food.name}</h3>
+                          </div>
+                        )
+                      }
+                    </For>
+                  </div>
                 </div>
-              </div>
-            )}
-          </For>
-        </div>
-      </Show>
+              )}
+            </For>
+          </div>
+        </Show>
+      </Suspense>
     </main>
   );
 }
