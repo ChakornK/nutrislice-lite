@@ -1,4 +1,4 @@
-import { createResource, createSignal, For, Show, Suspense } from "solid-js";
+import { createEffect, createResource, createSignal, For, Show, Suspense } from "solid-js";
 import { useParams } from "@solidjs/router";
 import { Dishes, Schools } from "~/lib/types";
 
@@ -6,12 +6,16 @@ export default function LocationHome() {
   const { org, location } = useParams();
 
   const [tabIndex, setTabIndex] = createSignal(0);
+  createEffect(() => {
+    tabIndex();
+    dishesDataRefetch();
+  });
 
   const [schoolsData] = createResource<Schools>(async () => {
     const res = await fetch(`${import.meta.env.VITE_API_URL.replace(/\/$/, "")}/${org}/menu/api/schools`);
     return res.json();
   });
-  const [dishesData] = createResource<Dishes, Schools, unknown>(schoolsData, async () => {
+  const [dishesData, { refetch: dishesDataRefetch }] = createResource<Dishes, Schools, unknown>(schoolsData, async () => {
     const now = new Date();
     if (!schoolsData()) return {} as Dishes;
     const menuSlug = schoolsData()!.find((l) => l.slug === location)!.active_menu_types[tabIndex()].slug;
@@ -26,13 +30,15 @@ export default function LocationHome() {
       <Suspense fallback={<p>Loading...</p>}>
         <Show when={schoolsData() && dishesData()}>
           <div class="flex gap-2">
-            <For each={schoolsData()!.find((l) => l.slug === location)!.active_menu_types}>
-              {(menuType, i) => (
-                <button class="rounded-full border border-gray-400 px-4 py-1" onClick={() => setTabIndex(i())}>
-                  {menuType.name}
-                </button>
-              )}
-            </For>
+            <select class="rounded-full border border-gray-400 px-4 py-1">
+              <For each={schoolsData()!.find((l) => l.slug === location)!.active_menu_types}>
+                {(menuType, i) => (
+                  <option class="rounded-full border border-gray-400 px-4 py-1" onClick={() => setTabIndex(i())}>
+                    {menuType.name}
+                  </option>
+                )}
+              </For>
+            </select>
           </div>
           <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <For each={Object.entries(dishesData()!.days[0].menu_info).sort(([, a], [, b]) => a.position - b.position)}>
