@@ -1,5 +1,9 @@
 export default {
-  async fetch(request: Request, env: Env) {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext) {
+    const cache = caches.default;
+    let cachedResponse = await cache.match(request);
+    if (cachedResponse) return cachedResponse;
+
     async function corsHeaders() {
       return {
         "Access-Control-Allow-Origin": (env.STORE && (await env.STORE.get("ALLOWED_ORIGINS"))) || "*",
@@ -40,15 +44,21 @@ export default {
       });
     }
 
-    if (request.method === "OPTIONS") {
-      return handleOptions(request);
-    } else if (request.method === "GET") {
-      return handleRequest(request);
-    } else {
-      return new Response(null, {
-        status: 405,
-        statusText: "Method Not Allowed",
-      });
+    async function createResponse() {
+      if (request.method === "OPTIONS") {
+        return await handleOptions(request);
+      } else if (request.method === "GET") {
+        return await handleRequest(request);
+      } else {
+        return new Response(null, {
+          status: 405,
+          statusText: "Method Not Allowed",
+        });
+      }
     }
+
+    const response = await createResponse();
+    ctx.waitUntil(cache.put(request, response.clone()));
+    return response;
   },
 };
